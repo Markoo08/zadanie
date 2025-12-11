@@ -1,0 +1,32 @@
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  max-width: 730px;
+  margin: 0 auto;
+  padding: var(--spacing-300) var(--spacing-300);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .app-container {
+    padding: var(--spacing-500) var(--spacing-500);
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-container {
+    padding: var(--spacing-500) 0;
+  }
+}
+
+.main-content {
+  flex: 1;
+  margin-top: var(--spacing-300);
+}
+
+@media (min-width: 768px) {
+  .main-content {
+    margin-top: var(--spacing-400);
+  }
+}

@@ -1,0 +1,51 @@
+<nav class="navbar">
+  <a routerLink="/" class="logo">devfinder</a>
+
+  <div class="navbar-right">
+    <!-- Theme Toggle -->
+    <button
+      class="theme-toggle"
+      (click)="toggleTheme()"
+      [attr.aria-label]="darkMode() ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      <span class="theme-text">{{ darkMode() ? 'LIGHT' : 'DARK' }}</span>
+      @if (darkMode()) {
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 15.833C13.2217 15.833 15.8333 13.2214 15.8333 9.99967C15.8333 6.77801 13.2217 4.16634 10 4.16634C6.77834 4.16634 4.16667 6.77801 4.16667 9.99967C4.16667 13.2214 6.77834 15.833 10 15.833Z" fill="currentColor"/>
+          <path d="M10 1.66699V2.50033M10 17.5003V18.3337M3.33333 10.0003H2.5M5.83333 5.83366L5.41667 5.41699M14.1667 5.83366L14.5833 5.41699M5.83333 14.1667L5.41667 14.5833M14.1667 14.1667L14.5833 14.5833M17.5 10.0003H16.6667" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      } @else {
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.513 11.397C19.2103 14.1617 17.8573 16.7106 15.7302 18.4889C13.6031 20.2672 10.8621 21.1466 8.08418 20.9477C5.30622 20.7488 2.71133 19.4863 0.826175 17.4178C-1.05898 15.3494 -2.0016 12.6378 -0.895903 10.0305C0.209789 7.42313 2.53015 5.27421 5.39427 4.20482C8.25839 3.13543 11.4174 3.24627 14.0905 4.51207C12.7578 5.53343 11.8075 6.97919 11.3965 8.61449C10.9856 10.2498 11.1389 11.9779 11.8322 13.5136C12.5254 15.0492 13.7187 16.3017 15.2155 17.0656C16.7123 17.8296 18.4232 18.0602 20.0606 17.7214L19.513 11.397Z" fill="currentColor"/>
+        </svg>
+      }
+    </button>
+
+    <!-- User Menu (when logged in) -->
+    @if (authService.isLoggedIn()) {
+      <div class="user-menu">
+        <a routerLink="/dashboard" class="dashboard-link" routerLinkActive="active">
+          Dashboard
+        </a>
+        <div class="user-info">
+          <img
+            [src]="authService.user()?.avatar_url"
+            [alt]="authService.user()?.login"
+            class="user-avatar"
+          />
+          <span class="user-name">{{ authService.user()?.name || authService.user()?.login }}</span>
+        </div>
+        <button class="logout-button" (click)="logout()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 17L21 12L16 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="logout-text">Logout</span>
+        </button>
+      </div>
+    } @else {
+      <a routerLink="/login" class="login-link">Sign in</a>
+    }
+  </div>
+</nav>
